@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Mormac Homepage Concept"
+description = "A private, single-page homepage concept for Mormac Packaging (Perth packaging supplies and machinery specialist), built for Tracy. It radically elevates Mormac's existing brand with particle animation, cinematic scroll transitions and premium typography, using only real content from mormac.com.au."
+version = "1.0.0"
+id = "artifacts/mormac-homepage"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25343
+
+[services.development]
+run = "pnpm --filter @workspace/mormac-homepage run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mormac-homepage", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/mormac-homepage/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25343"
+BASE_PATH = "/"
